@@ -125,7 +125,7 @@
       <h1>جاري فتح مساحة الأعضاء...</h1>
       <div class="spinner"></div>
       <p class="subtitle">يتم تحويلك مباشرة إلى مساحة أعضاء الاتحاد على Google Chat</p>
-      <a class="btn btn-primary" href="https://chat.google.com/room/AAQAz8c24IU">افتح مساحة الأعضاء الآن</a>
+      <a class="btn btn-primary" href="https://chat.google.com/app/chat/AAQAz8c24IU">دخول مساحة أعضاء الاتحاد</a>
     </section>
 
     <!-- شاشة التثبيت عند الفتح لأول مرة من المتصفح -->
@@ -155,7 +155,7 @@
         </ol>
       </div>
 
-      <a class="btn btn-secondary" href="https://chat.google.com/room/AAQAz8c24IU">
+      <a class="btn btn-secondary" href="https://chat.google.com/app/chat/AAQAz8c24IU">
         دخول مباشر لمساحة الأعضاء الآن
       </a>
 
@@ -166,7 +166,7 @@
   </main>
 
   <script>
-    const SPACE_URL = "https://chat.google.com/room/AAQAz8c24IU";
+    const SPACE_URL = "https://chat.google.com/app/chat/AAQAz8c24IU";
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
@@ -185,17 +185,23 @@
     const iosGuide = document.getElementById("ios-guide");
     const androidGuide = document.getElementById("android-guide");
 
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/i.test(ua);
+
     if (isStandalone) {
       installView.classList.add("hidden");
       redirectView.classList.remove("hidden");
-      setTimeout(() => {
-        window.location.replace(SPACE_URL);
-      }, 250);
+      if (isIOS) {
+        redirectView.querySelector("h1").textContent = "مساحة أعضاء الاتحاد — SFAWA";
+        redirectView.querySelector(".spinner").classList.add("hidden");
+        redirectView.querySelector(".subtitle").textContent = "اضغط على الزر للدخول إلى مساحة أعضاء الاتحاد.";
+      } else {
+        setTimeout(() => {
+          window.location.replace(SPACE_URL);
+        }, 250);
+      }
     } else {
-      const ua = navigator.userAgent || "";
-      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      const isAndroid = /Android/i.test(ua);
-
       if (isIOS) {
         iosGuide.classList.remove("hidden");
       } else if (isAndroid) {
