@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>مساحة أعضاء الاتحاد — SFAWA</title>
+  <meta name="theme-color" content="#011D3D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SFAWA" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <style>
+    :root {
+      --navy: #011D3D;
+      --navy-card: #08274B;
+      --gold: #E9B23D;
+      --gold-dark: #C89222;
+      --text: #F7F4EC;
+      --muted: #B8C7D9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #0A305C 0%, var(--navy) 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(8, 39, 75, 0.92);
+      border: 1px solid rgba(233, 178, 61, 0.35);
+      border-radius: 22px;
+      padding: 30px 22px 24px;
+      text-align: center;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+    }
+    .logo {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 16px;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.35));
+    }
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+    .subtitle {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #061A33;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(233, 178, 61, 0.25);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .guide {
+      background: rgba(1, 30, 64, 0.72);
+      border: 1px solid rgba(233, 178, 61, 0.28);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: right;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .guide strong { color: var(--gold); }
+    .guide ol { padding-right: 18px; margin-top: 6px; }
+    .note {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(233, 178, 61, 0.25);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      margin: 12px auto 18px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="./icon-512.png" alt="شعار الاتحاد SFAWA" class="logo" />
+
+    <!-- شاشة التحويل السريع عند الفتح من الأيقونة -->
+    <section id="redirect-view" class="hidden">
+      <h1>جاري فتح مساحة الأعضاء...</h1>
+      <div class="spinner"></div>
+      <p class="subtitle">يتم تحويلك مباشرة إلى مساحة أعضاء الاتحاد على Google Chat</p>
+      <a class="btn btn-primary" href="https://chat.google.com/room/AAQAz8c24IU">افتح مساحة الأعضاء الآن</a>
+    </section>
+
+    <!-- شاشة التثبيت عند الفتح لأول مرة من المتصفح -->
+    <section id="install-view">
+      <h1>مساحة أعضاء الاتحاد — SFAWA</h1>
+      <p class="subtitle">
+        ثبّت أيقونة الاتحاد على شاشة موبايلك للدخول المباشر لمساحة النقاش بضغطة واحدة.
+      </p>
+
+      <button id="install-btn" class="btn btn-primary hidden" type="button">
+        تثبيت أيقونة الاتحاد على الموبايل
+      </button>
+
+      <div id="ios-guide" class="guide hidden">
+        <strong>للتثبيت على الآيفون (Safari):</strong>
+        <ol>
+          <li>اضغط على زر <strong>المشاركة ⬆️</strong> أسفل الشاشة.</li>
+          <li>اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong> ثم اضغط <strong>إضافة</strong>.</li>
+        </ol>
+      </div>
+
+      <div id="android-guide" class="guide hidden">
+        <strong>للتثبيت على الأندرويد (Chrome):</strong>
+        <ol>
+          <li>اضغط على قائمة <strong>الثلاث نقط (⋮)</strong> أعلى الشاشة.</li>
+          <li>اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong> أو <strong>«تثبيت التطبيق»</strong>.</li>
+        </ol>
+      </div>
+
+      <a class="btn btn-secondary" href="https://chat.google.com/room/AAQAz8c24IU">
+        دخول مباشر لمساحة الأعضاء الآن
+      </a>
+
+      <p class="note">
+        تأكد من تثبيت تطبيق <strong>Google Chat</strong> وتسجيل الدخول بحسابك الرسمي <strong>@sfawa.org</strong> لتصلك الإشعارات أولاً بأول.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const SPACE_URL = "https://chat.google.com/room/AAQAz8c24IU";
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true ||
+      new URLSearchParams(window.location.search).get("source") === "pwa";
+
+    const redirectView = document.getElementById("redirect-view");
+    const installView = document.getElementById("install-view");
+    const installBtn = document.getElementById("install-btn");
+    const iosGuide = document.getElementById("ios-guide");
+    const androidGuide = document.getElementById("android-guide");
+
+    if (isStandalone) {
+      installView.classList.add("hidden");
+      redirectView.classList.remove("hidden");
+      setTimeout(() => {
+        window.location.replace(SPACE_URL);
+      }, 250);
+    } else {
+      const ua = navigator.userAgent || "";
+      const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+
+      if (isIOS) {
+        iosGuide.classList.remove("hidden");
+      } else if (isAndroid) {
+        androidGuide.classList.remove("hidden");
+      }
+
+      let deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.classList.remove("hidden");
+        androidGuide.classList.add("hidden");
+      });
+
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.classList.add("hidden");
+      });
+    }
+  </script>
+</body>
+</html>
